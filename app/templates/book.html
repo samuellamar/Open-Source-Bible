@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.name }} | Open Source Bible{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <p class="eyebrow">{{ book.testament_label() }}</p>
+  <h1>{{ book.name }}</h1>
+  <p>Choose a chapter.</p>
+</section>
+
+<section class="panel">
+  {% if chapters %}
+    <div class="chapter-grid">
+      {% for chapter in chapters %}
+        <a href="{{ url_for('main.chapter', book_slug=book.slug, chapter_number=chapter.number) }}">
+          {{ chapter.number }}
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No chapters imported for this book yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

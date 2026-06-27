@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Saved Notes | Open Source Bible{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <p class="eyebrow">Saved Notes</p>
+  <h1>Your Notes</h1>
+  <p>Click a reference to jump back to the highlighted scripture.</p>
+</section>
+
+<section class="notes-list">
+  {% for note in notes %}
+    <article class="note-card">
+      <div class="note-card-header">
+        <a href="{{ url_for('main.chapter', book_slug=note.verse.book.slug, chapter_number=note.verse.chapter_number) }}#v{{ note.verse.verse_number }}">
+          {{ note.verse.reference() }}
+        </a>
+        <small>Updated {{ note.updated_at.strftime("%m/%d/%Y") }}</small>
+      </div>
+
+      <blockquote>{{ note.verse.text }}</blockquote>
+
+      <form method="post" action="{{ url_for('main.save_note', verse_id=note.verse.id) }}">
+        <input type="hidden" name="return_to" value="{{ url_for('main.notes') }}">
+
+        <label class="note-label" for="note-{{ note.id }}">Your note</label>
+        <textarea id="note-{{ note.id }}" name="body">{{ note.body }}</textarea>
+
+        <div class="note-actions">
+          <button class="button primary" type="submit">Save Changes</button>
+        </div>
+      </form>
+
+      <form method="post" action="{{ url_for('main.delete_note', note_id=note.id) }}">
+        <input type="hidden" name="return_to" value="{{ url_for('main.notes') }}">
+        <button class="link-danger" type="submit">Delete note</button>
+      </form>
+    </article>
+  {% else %}
+    <section class="panel">
+      <p class="empty">No notes saved yet. Open a chapter, click a scripture, and save a note.</p>
+    </section>
+  {% endfor %}
+</section>
+{% endblock %}

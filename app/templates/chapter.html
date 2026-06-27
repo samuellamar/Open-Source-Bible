@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.name }} {{ chapter.number }} | Open Source Bible{% endblock %}
+
+{% block content %}
+<section class="chapter-heading">
+  <div>
+    <p class="eyebrow">{{ book.testament_label() }}</p>
+    <h1>{{ book.name }} {{ chapter.number }}</h1>
+    <p class="chapter-help">Click any scripture to add, edit, or delete a note.</p>
+  </div>
+
+  <div class="chapter-actions">
+    {% if previous_chapter %}
+      <a class="button" href="{{ url_for('main.chapter', book_slug=book.slug, chapter_number=previous_chapter.number) }}">Previous</a>
+    {% endif %}
+
+    <a class="button" href="{{ url_for('main.book', book_slug=book.slug) }}">All Chapters</a>
+
+    {% if next_chapter %}
+      <a class="button primary" href="{{ url_for('main.chapter', book_slug=book.slug, chapter_number=next_chapter.number) }}">Next</a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="scripture-panel">
+  {% for verse in verses %}
+    {% set note = notes_by_verse.get(verse.id) %}
+
+    <article
+      class="verse-card js-verse-card {% if note %}has-note{% endif %}"
+      id="v{{ verse.verse_number }}"
+      tabindex="0"
+      role="button"
+      data-reference="{{ verse.reference() }}"
+      data-verse-text="{{ verse.text }}"
+      data-note-body="{% if note %}{{ note.body }}{% endif %}"
+      data-save-url="{{ url_for('main.save_note', verse_id=verse.id) }}"
+      data-delete-url="{% if note %}{{ url_for('main.delete_note', note_id=note.id) }}{% endif %}"
+      data-has-note="{% if note %}yes{% else %}no{% endif %}"
+    >
+      <p class="verse">
+        <a class="verse-number" href="#v{{ verse.verse_number }}">{{ verse.verse_number }}</a>
+        <span>{{ verse.text }}</span>
+      </p>
+
+      {% if note %}
+        <div class="note-pill">Note saved</div>
+      {% endif %}
+    </article>
+  {% else %}
+    <p class="empty">No verses found.</p>
+  {% endfor %}
+</section>
+
+<aside class="note-drawer" id="noteDrawer" aria-hidden="true">
+  <div class="note-drawer-panel">
+    <button class="note-close" id="noteClose" type="button" aria-label="Close note panel">×</button>
+
+    <p class="eyebrow">Verse Note</p>
+    <h2 id="noteReference">Select a verse</h2>
+
+    <blockquote id="noteVerseText"></blockquote>
+
+    <form id="noteForm" method="post" action="">
+      <input
+        type="hidden"
+        name="return_to"
+        value="{{ url_for('main.chapter', book_slug=book.slug, chapter_number=chapter.number) }}"
+        id="noteReturnTo"
+      >
+
+      <label class="note-label" for="noteBody">Your note</label>
+      <textarea id="noteBody" name="body" placeholder="Write your note here..."></textarea>
+
+      <div class="note-actions">
+        <button class="button primary" type="submit" id="noteSaveButton">Save Note</button>
+      </div>
+    </form>
+
+    <form id="deleteNoteForm" method="post" action="" class="delete-note-form">
+      <input
+        type="hidden"
+        name="return_to"
+        value="{{ url_for('main.chapter', book_slug=book.slug, chapter_number=chapter.number) }}"
+        id="deleteReturnTo"
+      >
+      <button class="link-danger" type="submit">Delete note</button>
+    </form>
+  </div>
+</aside>
+
+<script>
+  const drawer = document.getElementById("noteDrawer");
+  const noteClose = document.getElementById("noteClose");
+  const noteReference = document.getElementById("noteReference");
+  const noteVerseText = document.getElementById("noteVerseText");
+  const noteForm = document.getElementById("noteForm");
+  const noteBody = document.getElementById("noteBody");
+  const noteSaveButton = document.getElementById("noteSaveButton");
+  const noteReturnTo = document.getElementById("noteReturnTo");
+  const deleteNoteForm = document.getElementById("deleteNoteForm");
+  const deleteReturnTo = document.getElementById("deleteReturnTo");
+
+  function openNotePanel(card) {
+    const reference = card.dataset.reference || "";
+    const verseText = card.dataset.verseText || "";
+    const noteText = card.dataset.noteBody || "";
+    const saveUrl = card.dataset.saveUrl || "";
+    const deleteUrl = card.dataset.deleteUrl || "";
+    const hasNote = card.dataset.hasNote === "yes";
+    const anchor = "#" + card.id;
+
+    noteReference.textContent = reference;
+    noteVerseText.textContent = verseText;
+    noteBody.value = noteText;
+    noteForm.action = saveUrl;
+    noteReturnTo.value = window.location.pathname + anchor;
+    deleteReturnTo.value = window.location.pathname + anchor;
+
+    noteSaveButton.textContent = hasNote ? "Save Changes" : "Save Note";
+
+    if (hasNote && deleteUrl) {
+      deleteNoteForm.action = deleteUrl;
+      deleteNoteForm.style.display = "block";
+    } else {
+      deleteNoteForm.action = "";
+      deleteNoteForm.style.display = "none";
+    }
+
+    drawer.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+
+    setTimeout(() => {
+      noteBody.focus();
+    }, 75);
+  }
+
+  function closeNotePanel() {
+    drawer.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+  }
+
+  document.querySelectorAll(".js-verse-card").forEach((card) => {
+    card.addEventListener("click", (event) => {
+      if (event.target.classList.contains("verse-number")) {
+        return;
+      }
+
+      openNotePanel(card);
+    });
+
+    card.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openNotePanel(card);
+      }
+    });
+  });
+
+  noteClose.addEventListener("click", closeNotePanel);
+
+  drawer.addEventListener("click", (event) => {
+    if (event.target === drawer) {
+      closeNotePanel();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeNotePanel();
+    }
+  });
+</script>
+{% endblock %}

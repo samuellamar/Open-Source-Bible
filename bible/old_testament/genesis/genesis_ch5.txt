@@ -1,0 +1,32 @@
+1|This is the book of the generations of Adam. In the day that God created man, He made him in the likeness of God.
+2|He created them male and female and blessed them, and He called their name Adam in the day when they were created.
+3|And Adam lived one hundred and thirty years and begat a son in his own likeness, after his own image, and he called his name Seth.
+4|And the days of Adam after he begat Seth were eight hundred years. And he begat sons and daughters.
+5|And all the days that Adam lived were nine hundred and thirty years. And he died.
+6|And Seth lived one hundred and five years and begat Enos.
+7|And after he begat Enos, Seth lived eight hundred and seven years. And he begat sons and daughters.
+8|And all the days of Seth were nine hundred and twelve years. And he died.
+9|And Enos lived ninety years and begat Cainan.
+10|And after he begat Cainan, Enos lived eight hundred and fifteen years. And he begat sons and daughters.
+11|And all the days of Enos were nine hundred and five years. And he died.
+12|And Cainan lived seventy years and begat Mahalaleel.
+13|And after he begat Mahalaleel, Cainan lived eight hundred and forty years. And he begat sons and daughters.
+14|And all the days of Cainan were nine hundred and ten years. And he died.
+15|And Mahalaleel lived sixty-five years and begat Jared.
+16|And after he begat Jared, Mahalaleel lived eight hundred and thirty years. And he begat sons and daughters.
+17|And all the days of Mahalaleel were eight hundred and ninety-five years. And he died.
+18|And Jared lived one hundred and sixty-two years and begat Enoch.
+19|And after he begat Enoch, Jared lived eight hundred years. And he begat sons and daughters.
+20|And all the days of Jared were nine hundred and sixty-two years. And he died.
+21|And Enoch lived sixty-five years and begat Methuselah.
+22|And Enoch walked with God three hundred years after he begat Methuselah. And he begat sons and daughters.
+23|And all the days of Enoch were three hundred and sixty-five years.
+24|And Enoch walked with God, and then he was not, for God took him.
+25|And Methuselah lived one hundred and eighty-seven years and begat Lamech.
+26|And after he begat Lamech, Methuselah lived seven hundred and eighty-two years. And he begat sons and daughters.
+27|And all the days of Methuselah were nine hundred and sixty-nine years. And he died.
+28|And Lamech lived one hundred and eighty-two years and begat a son.
+29|And he called his name Noah, saying, “This one shall comfort us concerning our work and the toil of our hands, because of the ground which the LORD has cursed.”
+30|And after he begat Noah, Lamech lived five hundred and ninety-five years. And he begat sons and daughters.
+31|And all the days of Lamech were seven hundred and seventy-seven years. And he died.
+32|And Noah was five hundred years old, and Noah begat Shem, Ham, and Japheth.

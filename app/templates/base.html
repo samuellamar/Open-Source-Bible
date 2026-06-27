@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Open Source Bible{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An open source Flask and PostgreSQL Bible app.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('main.index') }}">
+        
+        <span>
+          <strong>Home</strong>
+        
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{{ url_for('main.testament', testament='old_testament') }}">Old Testament</a>
+        <a href="{{ url_for('main.testament', testament='new_testament') }}">New Testament</a>
+      </nav>
+
+      <form class="search-form" action="{{ url_for('main.search') }}" method="get">
+        <input
+          type="search"
+          name="q"
+          value="{{ request.args.get('q', '') }}"
+          placeholder="Search Scripture..."
+          aria-label="Search Scripture"
+        >
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    {% block content %}{% endblock %}
+  </main>
+
+</body>
+</html>

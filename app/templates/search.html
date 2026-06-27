@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Search | Open Source Bible{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <p class="eyebrow">Search</p>
+  <h1>Search Scripture</h1>
+  <p>Search imported verses by word or phrase.</p>
+</section>
+
+<section class="panel">
+  <form class="large-search" action="{{ url_for('main.search') }}" method="get">
+    <input
+      type="search"
+      name="q"
+      value="{{ query }}"
+      placeholder="Example: kingdom of God"
+      autofocus
+    >
+    <button class="button primary" type="submit">Search</button>
+  </form>
+
+  {% if query %}
+    <div class="results-heading">
+      <strong>{{ results|length }}</strong>
+      <span>result{% if results|length != 1 %}s{% endif %} for “{{ query }}”</span>
+    </div>
+
+    {% if results %}
+      <div class="search-results">
+        {% for verse in results %}
+          <a class="result-row" href="{{ url_for('main.chapter', book_slug=verse.book.slug, chapter_number=verse.chapter_number) }}#v{{ verse.verse_number }}">
+            <strong>{{ verse.reference() }}</strong>
+            <span>{{ verse.text }}</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">No matching verses found.</p>
+    {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

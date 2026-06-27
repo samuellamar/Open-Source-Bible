@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Open Source Bible{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Open Source Bible</p>
+    <h1>An open source Bible anyone can run locally.</h1>
+    <p class="hero-text">
+      Browse Scripture, search verses, click a scripture to save notes, and keep everything in your own local PostgreSQL database.
+      Closely inspired by A Faithful Version (AFV) Bible, and Hebrew/Greek English interlinear.
+    </p>
+
+    <div class="hero-actions">
+      <a class="button primary" href="{{ url_for('main.testament', testament='old_testament') }}">Old Testament</a>
+      <a class="button" href="{{ url_for('main.testament', testament='new_testament') }}">New Testament</a>
+      <a class="button notes-button" href="{{ url_for('main.notes') }}">Saved Notes</a>
+    </div>
+  </div>
+
+</section>
+
+
+<section class="section-grid">
+  <article class="panel">
+    <div class="panel-header">
+      <h2>Old Testament</h2>
+      <a href="{{ url_for('main.testament', testament='old_testament') }}">View all</a>
+    </div>
+
+    <div class="book-grid">
+      {% for book in old_books[:12] %}
+        <a href="{{ url_for('main.book', book_slug=book.slug) }}">{{ book.name }}</a>
+      {% else %}
+        <p class="empty">No Old Testament books imported yet.</p>
+      {% endfor %}
+    </div>
+  </article>
+
+  <article class="panel">
+    <div class="panel-header">
+      <h2>New Testament</h2>
+      <a href="{{ url_for('main.testament', testament='new_testament') }}">View all</a>
+    </div>
+
+    <div class="book-grid">
+      {% for book in new_books[:12] %}
+        <a href="{{ url_for('main.book', book_slug=book.slug) }}">{{ book.name }}</a>
+      {% else %}
+        <p class="empty">No New Testament books imported yet.</p>
+      {% endfor %}
+    </div>
+  </article>
+</section>
+{% endblock %}
